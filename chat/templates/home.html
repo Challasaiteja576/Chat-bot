@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #f8fafc;
+            background:
+                radial-gradient(circle at top left, #312e81, transparent 40%),
+                radial-gradient(circle at bottom right, #4c1d95, transparent 40%),
+                #0f172a;
+        }
+
+        .chat-card {
+            width: min(700px, 100%);
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 0.7s ease;
+        }
+
+        h1 {
+            margin-bottom: 12px;
+            font-size: clamp(30px, 5vw, 42px);
+            font-weight: 750;
+            text-align: center;
+            letter-spacing: -1px;
+            background: linear-gradient(90deg, #a5b4fc, #e879f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            margin-bottom: 32px;
+            color: #94a3b8;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 160px;
+            padding: 20px;
+            resize: vertical;
+            border: 1px solid #475569;
+            border-radius: 16px;
+            outline: none;
+            font: inherit;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #f8fafc;
+            background: #0f172a;
+            transition: 0.3s ease;
+        }
+
+        textarea::placeholder {
+            color: #64748b;
+        }
+
+        textarea:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.15);
+            background: #111c32;
+        }
+
+        button {
+            align-self: flex-end;
+            min-width: 145px;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(168, 85, 247, 0.35);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        hr {
+            margin: 32px 0;
+            border: none;
+            border-top: 1px solid #334155;
+        }
+
+        .answer-heading {
+            margin-bottom: 14px;
+            color: #c4b5fd;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .answer {
+            padding: 22px;
+            border: 1px solid #3730a3;
+            border-left: 4px solid #818cf8;
+            border-radius: 14px;
+            color: #e2e8f0;
+            background: rgba(15, 23, 42, 0.8);
+            font-size: 16px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 15px;
+            }
+
+            .chat-card {
+                padding: 25px 20px;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            textarea {
+                min-height: 130px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="chat-card">
+
+        <h1>✨ AI Chatbot</h1>
+
+        <p class="subtitle">
+            Your intelligent assistant. Ask anything and explore!
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <textarea
+                name="question"
+                placeholder="💬 Type your question here..."
+                aria-label="Your question"
+                required
+            ></textarea>
+
+            <button type="submit">Ask AI →</button>
+        </form>
+
+        {% if ans %}
+            <hr>
+
+            <h2 class="answer-heading">🤖 AI Response</h2>
+
+            <p class="answer">{{ ans }}</p>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>
